@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Gestantes informadas, Andahuaylas, Apurímac 2026</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Fuentes redondeadas y amigables -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#FBF7F4',         /* Fondo crema cálido */
+              navy: '#1E2A5E',       /* Azul marino para títulos */
+              lilac: '#8B5EA8',      /* Lila medio */
+              lilacLight: '#EAE1F2', /* Lila pastel */
+              pink: '#C95A85',       /* Rosa andino */
+              pinkLight: '#F9E5EC',  /* Rosa pastel */
+              blue: '#4A89B8',       /* Azul claro */
+              blueLight: '#E3EFF7',  /* Azul pastel */
+              green: '#386B56',      /* Verde andino */
+              greenLight: '#E4F0EA', /* Verde pastel */
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #EFEAE4;
+      font-family: 'Nunito', sans-serif;
+      color: #1E2A5E;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* Patrón textil andino inferior */
+    .andean-border {
+      height: 20px;
+      width: 100%;
+      background-color: #FBF7F4;
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='20' viewBox='0 0 40 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 L10 5 L20 20 L30 5 L40 20' fill='none' stroke='%238B5EA8' stroke-width='2.5'/%3E%3Cpath d='M0 13 L10 0 L20 13 L30 0 L40 13' fill='none' stroke='%23C95A85' stroke-width='2'/%3E%3Ccircle cx='10' cy='14' r='2' fill='%231E2A5E'/%3E%3Ccircle cx='30' cy='14' r='2' fill='%231E2A5E'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+    }
+
+    /* Efecto visual cuando un cuadrito está sonando */
+    @keyframes pulseCard {
+      0% { box-shadow: 0 0 0 0 rgba(201, 90, 133, 0.55); transform: scale(1.01); }
+      70% { box-shadow: 0 0 0 10px rgba(201, 90, 133, 0); transform: scale(1.01); }
+      100% { box-shadow: 0 0 0 0 rgba(201, 90, 133, 0); transform: scale(1.01); }
+    }
+    .card-speaking {
+      animation: pulseCard 1.4s infinite;
+      border-color: #C95A85 !important;
+      background-color: #FFF9FB !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center p-0 sm:p-4">
+
+  <!-- HOJA ÚNICA COMPLETA (Estilo Infografía Interactiva para Celular) -->
+  <main class="w-full max-w-lg bg-brand-bg sm:rounded-[2rem] sm:shadow-2xl overflow-hidden border-0 sm:border-4 sm:border-white flex flex-col">
+
+    <!-- 1. ENCABEZADO SUPERIOR + SELECTOR DE IDIOMA -->
+    <header class="bg-gradient-to-b from-brand-lilacLight/80 to-brand-bg px-4 pt-5 pb-3 text-center border-b-2 border-brand-lilacLight">
+      <div class="inline-block bg-white/90 text-brand-lilac font-display font-bold text-xs tracking-wide uppercase px-3.5 py-1 rounded-full shadow-sm mb-2">
+        Gestantes informadas • Andahuaylas, Apurímac 2026
+      </div>
+
+      <!-- Dos botones grandes para cambiar de idioma al instante -->
+      <div class="grid grid-cols-2 gap-3 my-2">
+        <button id="btn-es" onclick="setLanguage('es')" class="py-3.5 px-4 rounded-2xl font-display font-bold text-xl shadow-md transition active:scale-95 flex items-center justify-center gap-2 bg-brand-pink text-white ring-4 ring-brand-pink/30">
+          <span>🗣️</span> Castellano
+        </button>
+        <button id="btn-qu" onclick="setLanguage('qu')" class="py-3.5 px-4 rounded-2xl font-display font-bold text-xl shadow-md transition active:scale-95 flex items-center justify-center gap-2 bg-white text-brand-navy border-2 border-brand-lilac">
+          <span>🌸</span> Runasimi
+        </button>
+      </div>
+
+      <!-- Instrucción visual con parlante -->
+      <div class="mt-2 inline-flex items-center gap-2 bg-white px-4 py-1.5 rounded-full shadow-sm border border-brand-pink/30">
+        <span class="text-brand-pink animate-bounce">🔊</span>
+        <span id="ui-tap-hint" class="font-bold text-sm text-brand-navy">
+          Toca cualquier cuadrito para escucharlo
+        </span>
+      </div>
+    </header>
+
+    <!-- CONTENIDO DE LA HOJA COMPLETA (SE INYECTA SEGÚN EL IDIOMA) -->
+    <div id="sheet-content" class="px-4 py-4 space-y-5">
+      <!-- Renderizado dinámico -->
+    </div>
+
+    <!-- BORDE TEXTIL ANDINO INFERIOR -->
+    <div class="andean-border mt-2"></div>
+
+    <!-- Aviso flotante discreto (para audios en quechua aún no subidos) -->
+    <div id="audio-toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-brand-navy text-white text-sm font-bold px-5 py-3 rounded-2xl shadow-2xl z-50 text-center max-w-[90%]">
+    </div>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * BLOQUE DE DATOS EN QUECHUA (RUNASIMI CHANKA - ANDAHUAYLAS, APURÍMAC)
+     * =========================================================================
+     * Traducción clara y respetuosa para las mamitas gestantes.
+     * Si deseas ajustar alguna palabra, edítala aquí. También puedes subir
+     * grabaciones humanas en la carpeta `audio/` (`audio/q1.mp3`, etc.).
+     */
+    const TEXTOS_QUECHUA = {
+      ui: {
+        instruccionTocar: "Mayqin cuadritutapas llapiy uyarinaykipaq",
+        tituloPrincipal: "¿Imaynatataq reqsichwan violencia obstétrica nisqata?",
+        subtituloPrincipal: "Allin kawsayniykipas decidisqaykipas ancha valorniyoqmi",
+        badgeQueEs: "¿Imataq chay?",
+        badgeSenales: "Violencia obstétrica nisqapa señankuna",
+        fraseCentro: "Kikiykipa cuerpoyki, decidisqayki, derechoykikuna",
+        badgePreguntas: "Derechoykikunamanta tapukuykuna (Llapiy uyarinaykipaq)",
+        badgeAyuda: "Violencia obstétricata rikuptiyki otaq pasaptiykiqa...",
+        fraseManos: "Kuska purisunchik respetowan sumaqta wachakunaykipaq"
+      },
+      tarjetas: {
+        // q1: ¿Qué es la violencia obstétrica?
+        q1: {
+          titulo: "¿Imataq violencia obstétrica nisqa?",
+          texto: "Chayqa wiksayoq kaspayki, wachakuspayki otaq wachakusqayki qepaman mana allin rurasqanku otaq mana kasususqaykim. Chaymi llakichisunki, manchachisunki hinaspa mana respetasunkichu.",
+          audioFile: "audio/q1.mp3"
+        },
+        // q2 a q10: Las 9 señales (en cuadritos)
+        q2: {
+          texto: "Cuerpoykimanta, wachakunaykimanta rimaptiyki, tapukuptiyki otaq decidiptiyki mana kasunkichu.",
+          audioFile: "audio/q2.mp3"
+        },
+        q3: {
+          texto: "Qaqchasuspayki, mana allin simikunawan rimapayasuspayki otaq pisichasuspayki tratasunki.",
+          audioFile: "audio/q3.mp3"
+        },
+        q4: {
+          texto: "Mana imatapas willaspa unay tiempo suyasunaykipaq obligasunki.",
+          audioFile: "audio/q4.mp3"
+        },
+        q5: {
+          texto: "Mana tapususpayki nitaq permisoykita mañaspa imatapas rurasunki (cesárea otaq tacto nisqakunata).",
+          audioFile: "audio/q5.mp3"
+        },
+        q6: {
+          texto: "Mana pakasqata nitaq respetowan cuidakunaykita qawankuchu.",
+          audioFile: "audio/q6.mp3"
+        },
+        q7: {
+          texto: "Qosaykiwan otaq confiasqayki familiaykiwan kuska yaykunaykita mana saqesunkichu.",
+          audioFile: "audio/q7.mp3"
+        },
+        q8: {
+          texto: "Imayna posicionpi wachakuy munasqaykita akllanaykipaq mana saqesunkichu.",
+          audioFile: "audio/q8.mp3"
+        },
+        q9: {
+          texto: "Wawayki naceruptin qasqoykipi marqanaykipaq mana churapusunkichu.",
+          audioFile: "audio/q9.mp3"
+        },
+        q10: {
+          texto: "Runasimipi rimasqaykirayku otaq pachakusqaykirayku mana allinta tratasunki.",
+          audioFile: "audio/q10.mp3"
+        },
+
+        // q11 a q13: Mini preguntas en cuadritos (tocar para escuchar la pregunta y respuesta)
+        q11: {
+          pregunta: "¿Derechoyki kanchu rimasqayki simipi sumaqta willasunaykipaq hinaspa ima ruranankutapas chaskinaykipaq otaq mana munanaykipaq?",
+          respuesta: "ARÍ. Ley 29414 nisqam amachasunki sumaqta entiendenaykipaq hinaspa cuerpoykimanta decidinaykipaq.",
+          audioFile: "audio/q11.mp3"
+        },
+        q12: {
+          pregunta: "¿Allinchu qaqchasunayki otaq sirisqalla wachakunaykipaq obligasunayki huk posicionta munachkaptiyki?",
+          respuesta: "MANAM. Manam pipas qaqchasunkimanchu, derechoykim kan imayna munasqaykipi wachakunaykipaq.",
+          audioFile: "audio/q12.mp3"
+        },
+        q13: {
+          pregunta: "¿Derechoyki kanchu familiaykiwan kuska kanaykipaq hinaspa wawayki naceruptin qasqoykipi marqanaykipaq?",
+          respuesta: "ARÍ. Acompañasqa kaypas wawaykita chaylla qasqoykipi marqaypas derechoykim.",
+          audioFile: "audio/q13.mp3"
+        },
+
+        // q14 a q17: Si ves o vives violencia obstétrica (cuadritos de derechos y denuncia)
+        q14: {
+          texto: "Manam sapallaykichu kanki.",
+          audioFile: "audio/q14.mp3"
+        },
+        q15: {
+          texto: "Yanapakuyta mañakuwaqmi.",
+          audioFile: "audio/q15.mp3"
+        },
+        q16: {
+          texto: "Derechoykim kan respetowan tratasqa kanaykipaq, sumaqta willasunaykipaq hinaspa ima ruranankutapas chaskinaykipaq otaq mana munanaykipaq (Ley N.º 29414).",
+          audioFile: "audio/q16.mp3"
+        },
+        q17: {
+          texto: "Denunciata churawaqmi posta otaq hospitalpi, Defensoría del Pueblo nisqapi otaq huk yanapakuq institucionkunapi.",
+          audioFile: "audio/q17.mp3"
+        },
+
+        // q18: Frase final
+        q18: {
+          texto: "Violencia obstétrica nisqaqa manam allinchu, ¡derechoykita sarunchaymi!",
+          audioFile: "audio/q18.mp3"
+        }
+      }
+    };
+
+    /**
+     * =========================================================================
+     * CONTENIDO EN CASTELLANO E ÍCONOS SVG
+     * =========================================================================
+     */
+    const CONTENIDO_ES = {
+      ui: {
+        instruccionTocar: "Toca cualquier cuadrito para escucharlo con voz",
+        tituloPrincipal: "¿Cómo identificar la violencia obstétrica?",
+        subtituloPrincipal: "Tu salud y tus decisiones también importan",
+        badgeQueEs: "¿Qué es?",
+        badgeSenales: "Señales de violencia obstétrica",
+        fraseCentro: "Tu cuerpo, tus decisiones, tus derechos",
+        badgePreguntas: "Preguntas sobre tus derechos (Toca para oír)",
+        badgeAyuda: "Si ves o vives violencia obstétrica...",
+        fraseManos: "Juntas y juntos por un parto digno y respetuoso"
+      },
+      q1: {
+        titulo: "¿Qué es la violencia obstétrica?",
+        texto: "Es cualquier acción u omisión que vulnera tus derechos durante el embarazo, parto o posparto, y que te hace sentir mal, con miedo o sin respeto."
+      },
+      senales: [
+        { id: "q2", icono: "opiniones", texto: "Ignoran tus opiniones, preguntas o decisiones sobre tu cuerpo y tu parto." },
+        { id: "q3", icono: "groserias", texto: "Te hablan con groserías, menosprecian o te tratan con falta de respeto." },
+        { id: "q4", icono: "espera", texto: "Te obligan a esperar mucho tiempo sin explicación." },
+        { id: "q5", icono: "consentimiento", texto: "Realizan procedimientos sin tu consentimiento (como cesárea o tactos)." },
+        { id: "q6", icono: "privacidad", texto: "No respetan tu privacidad, ni tu derecho a un trato digno y humano." },
+        { id: "q7", icono: "acompanante", texto: "No te dejan ir acompañada por tu pareja o familiar de confianza." },
+        { id: "q8", icono: "posicion", texto: "No te dejan elegir tu posición para dar a luz." },
+        { id: "q9", icono: "apego", texto: "No te dejan tener a tu bebé sobre tu pecho al nacer." },
+        { id: "q10", icono: "discriminacion", texto: "Te tratan mal por hablar quechua o por tu forma de vestir." }
+      ],
+      preguntas: [
+        {
+          id: "q11",
+          pregunta: "¿Tienes derecho a recibir información clara en tu idioma y aceptar o rechazar un procedimiento?",
+          respuesta: "SÍ. La Ley N.º 29414 protege tu derecho a entender y decidir sobre tu cuerpo."
+        },
+        {
+          id: "q12",
+          pregunta: "¿Es normal que te griten o te obliguen a parir echada si tú prefieres otra posición?",
+          respuesta: "NO. Nadie debe gritarte y tienes derecho a elegir tu posición para dar a luz."
+        },
+        {
+          id: "q13",
+          pregunta: "¿Tienes derecho a estar acompañada y a tener a tu bebé sobre tu pecho al nacer?",
+          respuesta: "SÍ. El acompañamiento y el contacto piel con piel inmediato son tus derechos."
+        }
+      ],
+      ayudas: [
+        { id: "q14", texto: "No estás sola." },
+        { id: "q15", texto: "Puedes pedir ayuda." },
+        { id: "q16", texto: "Tienes derecho a un trato respetuoso, a recibir información clara y a aceptar o rechazar un procedimiento (Ley N.º 29414)." },
+        { id: "q17", texto: "Puedes denunciar en el establecimiento de salud, la Defensoría del Pueblo o las instituciones correspondientes." }
+      ],
+      q18: {
+        texto: "La violencia obstétrica no es normal, ¡es un derecho vulnerado!"
+      }
+    };
+
+    const SVGS = {
+      gestanteAndina: `
+        <svg viewBox="0 0 220 230" class="w-44 h-44 mx-auto drop-shadow-sm">
+          <circle cx="110" cy="115" r="102" fill="#F9E5EC" />
+          <circle cx="110" cy="115" r="86" fill="#EAE1F2" opacity="0.6" />
+          <!-- Manta andina lila -->
+          <path d="M66 96 C48 128, 55 182, 80 205 L148 205 C166 178, 158 124, 138 92 Z" fill="#8B5EA8"/>
+          <path d="M66 96 C84 112, 120 112, 138 92" fill="none" stroke="#6B3E87" stroke-width="4"/>
+          <!-- Blusa rosa -->
+          <path d="M84 96 L134 96 L150 172 C154 190, 136 205, 110 205 C84 205, 70 184, 74 162 Z" fill="#F29CB8"/>
+          <!-- Barriguita -->
+          <path d="M130 118 C162 126, 166 172, 134 190" fill="#F29CB8"/>
+          <!-- Cuello y rostro -->
+          <path d="M98 76 L116 76 L118 96 L96 96 Z" fill="#D99B78"/>
+          <ellipse cx="108" cy="62" rx="20" ry="23" fill="#E2A683"/>
+          <!-- Cabello y trenza andina -->
+          <path d="M88 60 C86 34, 128 32, 130 58 C131 66, 127 74, 124 76 C122 56, 102 52, 92 66 Z" fill="#231F20"/>
+          <path d="M90 68 C82 90, 86 116, 94 140 C98 150, 102 158, 100 168" fill="none" stroke="#231F20" stroke-width="9" stroke-linecap="round"/>
+          <path d="M90 74 L94 82 M88 92 L94 100 M90 112 L96 120 M94 132 L100 140" stroke="#4A4446" stroke-width="2"/>
+          <circle cx="100" cy="168" r="4.5" fill="#C95A85"/>
+          <!-- Ojo cerrado sereno y sonrisa -->
+          <path d="M113 62 Q117 65 121 62" fill="none" stroke="#3E2723" stroke-width="2" stroke-linecap="round"/>
+          <path d="M114 73 Q118 76 122 73" fill="none" stroke="#9E4747" stroke-width="2" stroke-linecap="round"/>
+          <!-- Brazos abrazando la barriguita -->
+          <path d="M84 108 C80 138, 106 152, 138 150" fill="none" stroke="#E2A683" stroke-width="11" stroke-linecap="round"/>
+          <path d="M92 128 C98 156, 120 168, 142 164" fill="none" stroke="#D99B78" stroke-width="10" stroke-linecap="round"/>
+          <!-- Corazón -->
+          <path d="M138 138 C138 134, 144 134, 144 138 C144 134, 150 134, 150 138 C150 143, 144 147, 144 147 C144 147, 138 143, 138 138 Z" fill="#C95A85"/>
+        </svg>
+      `,
+      manosUnidas: `
+        <svg viewBox="0 0 200 120" class="w-36 h-24 mx-auto">
+          <line x1="100" y1="8" x2="100" y2="20" stroke="#EAB308" stroke-width="5" stroke-linecap="round"/>
+          <line x1="72" y1="15" x2="78" y2="25" stroke="#EAB308" stroke-width="5" stroke-linecap="round"/>
+          <line x1="128" y1="15" x2="122" y2="25" stroke="#EAB308" stroke-width="5" stroke-linecap="round"/>
+          <path d="M32 62 L74 48 C84 44, 96 50, 102 58 L124 50 C132 48, 138 56, 132 64 L112 82 C100 92, 82 92, 70 82 L32 82 Z" fill="#E2A683" stroke="#1E2A5E" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M168 62 L126 48 C116 44, 104 50, 98 58 L76 50 C68 48, 62 56, 68 64 L88 82 C100 92, 118 92, 130 82 L168 82 Z" fill="#D4926E" stroke="#1E2A5E" stroke-width="3.5" stroke-linejoin="round"/>
+        </svg>
+      `,
+      iconos: {
+        opiniones: `<svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0"><circle cx="32" cy="32" r="28" fill="#F9E5EC"/><path d="M18 26 C18 20, 46 20, 46 26 C46 32, 41 36, 34 36 L27 42 L28 36 C21 35, 18 31, 18 26 Z" fill="#4A89B8"/><circle cx="32" cy="32" r="22" fill="none" stroke="#D9435F" stroke-width="4"/><line x1="16" y1="16" x2="48" y2="48" stroke="#D9435F" stroke-width="4"/></svg>`,
+        groserias: `<svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0"><circle cx="32" cy="32" r="28" fill="#EAE1F2"/><path d="M18 50 C18 39, 46 39, 46 50" fill="#8B5EA8"/><circle cx="32" cy="28" r="10" fill="#E2A683"/><path d="M21 28 C21 16, 43 16, 43 28 L44 40 L40 40 L40 28 L24 28 L24 40 L20 40 Z" fill="#2B2640"/><path d="M28 33 Q32 30 36 33" fill="none" stroke="#1E2A5E" stroke-width="2" stroke-linecap="round"/></svg>`,
+        espera: `<svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0"><circle cx="32" cy="32" r="28" fill="#E3EFF7"/><circle cx="32" cy="32" r="17" fill="#FFF" stroke="#1E2A5E" stroke-width="2.5"/><line x1="32" y1="32" x2="32" y2="21" stroke="#1E2A5E" stroke-width="2.5" stroke-linecap="round"/><line x1="32" y1="32" x2="40" y2="32" stroke="#1E2A5E" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="32" r="22" fill="none" stroke="#D9435F" stroke-width="4"/><line x1="16" y1="16" x2="48" y2="48" stroke="#D9435F" stroke-width="4"/></svg>`,
+        consentimiento: `<svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0"><circle cx="32" cy="32" r="28" fill="#F9E5EC"/><rect x="21" y="18" width="22" height="28" rx="3" fill="#FFF" stroke="#1E2A5E" stroke-width="2"/><line x1="25" y1="25" x2="39" y2="25" stroke="#8B5EA8" stroke-width="2"/><line x1="25" y1="31" x2="39" y2="31" stroke="#8B5EA8" stroke-width="2"/><circle cx="32" cy="32" r="22" fill="none" stroke="#D9435F" stroke-width="4"/><line x1="16" y1="16" x2="48" y2="48" stroke="#D9435F" stroke-width="4"/></svg>`,
+        privacidad: `<svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0"><circle cx="32" cy="32" r="28" fill="#EAE1F2"/><path d="M15 32 Q32 17 49 32 Q32 47 15 32 Z" fill="#FFF" stroke="#1E2A5E" stroke-width="2.5"/><circle cx="32" cy="32" r="6" fill="#4A89B8"/><circle cx="32" cy="32" r="22" fill="none" stroke="#D9435F" stroke-width="4"/><line x1="16" y1="16" x2="48" y2="48" stroke="#D9435F" stroke-width="4"/></svg>`,
+        acompanante: `<svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0"><circle cx="32" cy="32" r="28" fill="#E4F0EA"/><circle cx="25" cy="25" r="6" fill="#8B5EA8"/><path d="M17 44 C17 34, 33 34, 33 44" fill="#8B5EA8"/><circle cx="39" cy="25" r="6" fill="#386B56"/><path d="M31 44 C31 34, 47 34, 47 44" fill="#386B56"/><circle cx="32" cy="32" r="22" fill="none" stroke="#D9435F" stroke-width="4"/><line x1="16" y1="16" x2="48" y2="48" stroke="#D9435F" stroke-width="4"/></svg>`,
+        posicion: `<svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0"><circle cx="32" cy="32" r="28" fill="#E3EFF7"/><circle cx="32" cy="20" r="5" fill="#C95A85"/><path d="M32 26 L32 37 L24 45 M32 37 L40 45 M24 31 L40 31" fill="none" stroke="#C95A85" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="32" r="22" fill="none" stroke="#D9435F" stroke-width="4"/><line x1="16" y1="16" x2="48" y2="48" stroke="#D9435F" stroke-width="4"/></svg>`,
+        apego: `<svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0"><circle cx="32" cy="32" r="28" fill="#F9E5EC"/><circle cx="27" cy="24" r="6" fill="#8B5EA8"/><path d="M18 45 C18 34, 42 34, 44 45" fill="#8B5EA8"/><circle cx="38" cy="33" r="4.5" fill="#F29CB8"/><circle cx="32" cy="32" r="22" fill="none" stroke="#D9435F" stroke-width="4"/><line x1="16" y1="16" x2="48" y2="48" stroke="#D9435F" stroke-width="4"/></svg>`,
+        discriminacion: `<svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0"><circle cx="32" cy="32" r="28" fill="#EAE1F2"/><ellipse cx="32" cy="23" rx="13" ry="3.5" fill="#386B56"/><path d="M24 23 L26 16 L38 16 L40 23 Z" fill="#386B56"/><circle cx="32" cy="30" r="6" fill="#E2A683"/><path d="M20 45 L32 36 L44 45 Z" fill="#C95A85"/><circle cx="32" cy="32" r="22" fill="none" stroke="#D9435F" stroke-width="4"/><line x1="16" y1="16" x2="48" y2="48" stroke="#D9435F" stroke-width="4"/></svg>`
+      }
+    };
+
+    // =========================================================================
+    // ESTADO Y SISTEMA DE AUDIO SUAVE Y DELICADO (CASTELLANO Y QUECHUA)
+    // =========================================================================
+    let currentLang = 'es';
+    let activeCardId = null;
+    let currentAudioObj = null;
+    let selectedSoftVoice = null;
+
+    // Busca y selecciona la voz femenina más suave y cálida disponible en el celular/PC
+    function loadSoftFemaleVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      // Prioridad de voces femeninas suaves en español latinoamericano / neutro
+      const preferredNames = [
+        'Sabina', 'Paulina', 'Dalia', 'Camila', 'Valentina',
+        'Lucia', 'Elena', 'Helena', 'Laura', 'Monica', 'Google español'
+      ];
+
+      const esVoices = voices.filter(v =>
+        v.lang.toLowerCase().startsWith('es')
+      );
+
+      for (const name of preferredNames) {
+        const match = esVoices.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+        if (match) {
+          selectedSoftVoice = match;
+          return;
+        }
+      }
+
+      // Si no encuentra por nombre, elige la primera voz en español disponible
+      if (esVoices.length > 0) {
+        selectedSoftVoice = esVoices[0];
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      loadSoftFemaleVoice();
+      window.speechSynthesis.onvoiceschanged = loadSoftFemaleVoice;
+    }
+
+    function stopAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (currentAudioObj) {
+        currentAudioObj.pause();
+        currentAudioObj.currentTime = 0;
+        currentAudioObj = null;
+      }
+      if (activeCardId) {
+        const prevEl = document.getElementById(`card-${activeCardId}`);
+        if (prevEl) prevEl.classList.remove('card-speaking');
+        activeCardId = null;
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('audio-toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    // Reproduce cualquier texto con entonación suave, pausada y delicada
+    function playGentleSpeech(textToRead, isQuechuaFallback = false) {
+      if (!('speechSynthesis' in window)) {
+        showToast("Tu dispositivo no tiene voz automática.");
+        stopAudio();
+        return;
+      }
+
+      loadSoftFemaleVoice();
+
+      // Suaviza signos de puntuación y lectura para que suene cálido y pausado
+      let cleanText = textToRead
+        .replace(/\[pendiente de revisión\]/gi, 'Texto en quechua pendiente de revisión.')
+        .replace(/N\.º/g, 'número')
+        .replace(/\(/g, ', ')
+        .replace(/\)/g, ', ');
+
+      // Pequeño ajuste fonético suave para que el sintetizador pronuncie dulce el quechua
+      if (isQuechuaFallback) {
+        cleanText = cleanText
+          .replace(/ll/gi, 'y')
+          .replace(/q'/gi, 'k')
+          .replace(/ch'/gi, 'ch')
+          .replace(/p'/gi, 'p')
+          .replace(/t'/gi, 't')
+          .replace(/k'/gi, 'k');
+      }
+
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = 'es-PE';
+      utterance.rate = 0.85;   // Ritmo pausado, calmado y fácil de entender
+      utterance.pitch = 1.08;  // Tono femenino dulce y delicado
+      utterance.volume = 0.95; // Volumen suave sin saturar
+
+      if (selectedSoftVoice) {
+        utterance.voice = selectedSoftVoice;
+      }
+
+      utterance.onend = () => stopAudio();
+      utterance.onerror = () => stopAudio();
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Obtiene el texto en quechua de una tarjeta para lectura de respaldo
+    function getQuechuaCardText(cardId) {
+      const item = TEXTOS_QUECHUA.tarjetas[cardId];
+      if (!item) return "";
+      if (item.titulo && item.texto) return `${item.titulo}. ${item.texto}`;
+      if (item.pregunta && item.respuesta) return `${item.pregunta}. ${item.respuesta}`;
+      return item.texto || item.pregunta || "";
+    }
+
+    function speakCard(cardId, textEs) {
+      // Si toca el mismo cuadrito que ya está sonando, lo detiene
+      if (activeCardId === cardId) {
+        stopAudio();
+        return;
+      }
+
+      stopAudio();
+      activeCardId = cardId;
+      const cardEl = document.getElementById(`card-${cardId}`);
+      if (cardEl) cardEl.classList.add('card-speaking');
+
+      if (currentLang === 'es') {
+        playGentleSpeech(textEs, false);
+      } else {
+        // Modo Runasimi: primero intenta reproducir la grabación humana (audio/q1.mp3, etc.)
+        const quItem = TEXTOS_QUECHUA.tarjetas[cardId];
+        const audioPath = quItem ? quItem.audioFile : `audio/${cardId}.mp3`;
+        const audio = new Audio(audioPath);
+        currentAudioObj = audio;
+
+        audio.onended = () => stopAudio();
+
+        // Si aún no has subido el archivo MP3, usa automáticamente la voz suave y delicada
+        audio.onerror = () => {
+          currentAudioObj = null;
+          const fallbackQuText = getQuechuaCardText(cardId);
+          playGentleSpeech(fallbackQuText, true);
+        };
+
+        audio.play().catch(() => {
+          currentAudioObj = null;
+          const fallbackQuText = getQuechuaCardText(cardId);
+          playGentleSpeech(fallbackQuText, true);
+        });
+      }
+    }
+
+    function toggleQuizAnswer(cardId, event) {
+      if (event) event.stopPropagation();
+
+      const ansBox = document.getElementById(`ans-${cardId}`);
+      if (ansBox) {
+        ansBox.classList.toggle('hidden');
+      }
+
+      if (currentLang === 'es') {
+        const qItem = CONTENIDO_ES.preguntas.find(p => p.id === cardId);
+        if (qItem) {
+          speakCard(cardId, `${qItem.pregunta}. ${qItem.respuesta}`);
+        }
+      } else {
+        speakCard(cardId, '');
+      }
+    }
+
+    function setLanguage(lang) {
+      stopAudio();
+      currentLang = lang;
+
+      // Actualizar estilos de botones superiores
+      const btnEs = document.getElementById('btn-es');
+      const btnQu = document.getElementById('btn-qu');
+
+      if (lang === 'es') {
+        btnEs.className = "py-3.5 px-4 rounded-2xl font-display font-bold text-xl shadow-md transition active:scale-95 flex items-center justify-center gap-2 bg-brand-pink text-white ring-4 ring-brand-pink/30";
+        btnQu.className = "py-3.5 px-4 rounded-2xl font-display font-bold text-xl shadow-md transition active:scale-95 flex items-center justify-center gap-2 bg-white text-brand-navy border-2 border-brand-lilac";
+      } else {
+        btnQu.className = "py-3.5 px-4 rounded-2xl font-display font-bold text-xl shadow-md transition active:scale-95 flex items-center justify-center gap-2 bg-brand-lilac text-white ring-4 ring-brand-lilac/30";
+        btnEs.className = "py-3.5 px-4 rounded-2xl font-display font-bold text-xl shadow-md transition active:scale-95 flex items-center justify-center gap-2 bg-white text-brand-navy border-2 border-brand-pink";
+      }
+
+      renderFullSheet();
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE LA HOJA COMPLETA EN CUADRITOS TOCABLES
+    // =========================================================================
+    function renderFullSheet() {
+      const container = document.getElementById('sheet-content');
+      const isEs = currentLang === 'es';
+      const ui = isEs ? CONTENIDO_ES.ui : TEXTOS_QUECHUA.ui;
+
+      document.getElementById('ui-tap-hint').textContent = ui.instruccionTocar;
+
+      // Datos Q1
+      const q1Data = isEs ? CONTENIDO_ES.q1 : TEXTOS_QUECHUA.tarjetas.q1;
+      const q1Speech = isEs ? `${q1Data.titulo}. ${q1Data.texto}` : '';
+
+      // Datos Señales (q2..q10)
+      const senalesHTML = CONTENIDO_ES.senales.map(s => {
+        const texto = isEs ? s.texto : TEXTOS_QUECHUA.tarjetas[s.id].texto;
+        const safeTextEs = s.texto.replace(/'/g, "\\'");
+        return `
+          <div id="card-${s.id}" onclick="speakCard('${s.id}', '${safeTextEs}')"
+               class="cursor-pointer bg-white border-2 border-brand-lilacLight rounded-2xl p-3.5 shadow-sm hover:border-brand-pink transition active:scale-[0.98] flex items-center gap-3">
+            ${SVGS.iconos[s.icono]}
+            <p class="flex-1 font-bold text-brand-navy text-base leading-snug">
+              ${texto}
+            </p>
+            <span class="w-10 h-10 rounded-full bg-brand-pinkLight text-brand-pink flex items-center justify-center shrink-0 text-lg shadow-inner" aria-label="Escuchar">
+              🔊
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      // Datos Mini Preguntas en Cuadritos (q11..q13)
+      const preguntasHTML = CONTENIDO_ES.preguntas.map(p => {
+        const pregText = isEs ? p.pregunta : TEXTOS_QUECHUA.tarjetas[p.id].pregunta;
+        const respText = isEs ? p.respuesta : TEXTOS_QUECHUA.tarjetas[p.id].respuesta;
+        const safeOnlyQ = p.pregunta.replace(/'/g, "\\'");
+
+        return `
+          <div id="card-${p.id}" onclick="speakCard('${p.id}', '${safeOnlyQ}')"
+               class="cursor-pointer bg-brand-blueLight/70 border-2 border-brand-blue/30 rounded-2xl p-4 shadow-sm hover:border-brand-blue transition active:scale-[0.99]">
+            <div class="flex items-start gap-3">
+              <span class="w-9 h-9 rounded-xl bg-brand-blue text-white font-display font-bold text-xl flex items-center justify-center shrink-0 mt-0.5">
+                ?
+              </span>
+              <p class="flex-1 font-bold text-brand-navy text-base leading-snug">
+                ${pregText}
+              </p>
+              <span class="w-10 h-10 rounded-full bg-white text-brand-blue flex items-center justify-center shrink-0 text-lg shadow-sm">
+                🔊
+              </span>
+            </div>
+
+            <!-- Botones rápidos Sí / No para escuchar la respuesta -->
+            <div class="grid grid-cols-2 gap-2.5 mt-3">
+              <button onclick="toggleQuizAnswer('${p.id}', event)" class="py-2.5 px-3 rounded-xl bg-brand-green text-white font-display font-bold text-base shadow-sm active:scale-95 transition">
+                ✓ ${isEs ? 'SÍ' : 'Arí'} 🔊
+              </button>
+              <button onclick="toggleQuizAnswer('${p.id}', event)" class="py-2.5 px-3 rounded-xl bg-brand-pink text-white font-display font-bold text-base shadow-sm active:scale-95 transition">
+                ✕ ${isEs ? 'NO' : 'Manam'} 🔊
+              </button>
+            </div>
+
+            <!-- Cuadrito de respuesta desplegable -->
+            <div id="ans-${p.id}" class="hidden mt-3 bg-white p-3 rounded-xl border border-brand-blue/30 font-bold text-brand-navy text-sm leading-snug">
+              ${respText}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Datos Ayuda y Derechos (q14..q17)
+      const ayudasHTML = CONTENIDO_ES.ayudas.map(a => {
+        const texto = isEs ? a.texto : TEXTOS_QUECHUA.tarjetas[a.id].texto;
+        const safeTextEs = a.texto.replace(/'/g, "\\'");
+        return `
+          <div id="card-${a.id}" onclick="speakCard('${a.id}', '${safeTextEs}')"
+               class="cursor-pointer bg-white border-2 border-brand-green/25 rounded-2xl p-3.5 shadow-sm hover:border-brand-green transition active:scale-[0.98] flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-brand-green text-white font-bold flex items-center justify-center shrink-0 text-sm">
+              ✓
+            </span>
+            <p class="flex-1 font-bold text-brand-navy text-base leading-snug">
+              ${texto}
+            </p>
+            <span class="w-10 h-10 rounded-full bg-brand-greenLight text-brand-green flex items-center justify-center shrink-0 text-lg">
+              🔊
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      // Frase Final (q18)
+      const q18Text = isEs ? CONTENIDO_ES.q18.texto : TEXTOS_QUECHUA.tarjetas.q18.texto;
+      const safeQ18Es = CONTENIDO_ES.q18.texto.replace(/'/g, "\\'");
+
+      container.innerHTML = `
+        <!-- TÍTULO PRINCIPAL DE LA LÁMINA -->
+        <div class="text-center pt-1">
+          <h1 class="font-display font-bold text-3xl text-brand-navy leading-tight">
+            ${ui.tituloPrincipal}
+          </h1>
+          <p class="italic font-bold text-brand-navy/80 text-base mt-1">
+            ${ui.subtituloPrincipal}
+          </p>
+        </div>
+
+        <!-- BLOQUE 1: ¿QUÉ ES? + ILUSTRACIÓN DE GESTANTE ANDINA -->
+        <section class="space-y-3">
+          <div id="card-q1" onclick="speakCard('q1', '${q1Speech.replace(/'/g, "\\'")}')"
+               class="cursor-pointer bg-brand-pinkLight border-2 border-brand-pink/30 rounded-3xl p-4 shadow-sm transition active:scale-[0.99]">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="bg-brand-pink text-white font-display font-bold text-lg px-4 py-1 rounded-2xl shadow-sm">
+                ${ui.badgeQueEs}
+              </span>
+              <span class="w-11 h-11 rounded-full bg-white text-brand-pink flex items-center justify-center text-xl shadow-sm">
+                🔊
+              </span>
+            </div>
+            <p class="font-bold text-brand-navy text-base sm:text-lg leading-snug">
+              ${q1Data.texto}
+            </p>
+          </div>
+
+          <!-- Ilustración central y lema -->
+          <div class="bg-white/70 rounded-3xl p-3 text-center border border-brand-lilacLight">
+            ${SVGS.gestanteAndina}
+            <p class="font-display font-bold text-xl text-brand-navy mt-1">
+              ${ui.fraseCentro}
+            </p>
+            <div class="text-brand-pink font-bold text-sm mt-0.5">── ♡ ──</div>
+          </div>
+        </section>
+
+        <!-- BLOQUE 2: SEÑALES DE VIOLENCIA OBSTÉTRICA (EN CUADRITOS TOCABLES) -->
+        <section class="bg-brand-pinkLight/50 border-2 border-brand-lilacLight rounded-3xl p-3.5 space-y-2.5">
+          <div class="bg-brand-lilac text-white font-display font-bold text-lg px-4 py-2 rounded-2xl text-center shadow-sm">
+            ${ui.badgeSenales}
+          </div>
+          <div class="space-y-2.5">
+            ${senalesHTML}
+          </div>
+        </section>
+
+        <!-- BLOQUE 3: MINI PREGUNTAS EN CUADRITOS -->
+        <section class="space-y-2.5">
+          <div class="bg-brand-blue text-white font-display font-bold text-lg px-4 py-2 rounded-2xl text-center shadow-sm">
+            ${ui.badgePreguntas}
+          </div>
+          <div class="space-y-3">
+            ${preguntasHTML}
+          </div>
+        </section>
+
+        <!-- BLOQUE 4: SI VES O VIVES VIOLENCIA OBSTÉTRICA -->
+        <section class="bg-brand-greenLight/60 border-2 border-brand-green/25 rounded-3xl p-3.5 space-y-2.5">
+          <div class="bg-brand-green text-white font-display font-bold text-lg px-4 py-2 rounded-2xl text-center shadow-sm">
+            ${ui.badgeAyuda}
+          </div>
+          <div class="space-y-2.5">
+            ${ayudasHTML}
+          </div>
+
+          <!-- Manos entrelazadas -->
+          <div class="pt-2 text-center">
+            ${SVGS.manosUnidas}
+            <p class="font-display font-bold text-lg text-brand-navy leading-tight">
+              ${ui.fraseManos}
+            </p>
+            <div class="text-brand-green font-bold text-sm">── ♡ ──</div>
+          </div>
+        </section>
+
+        <!-- BLOQUE 5: FRASE FINAL DESTACADA (TOCABLE CON VOZ) -->
+        <section id="card-q18" onclick="speakCard('q18', '${safeQ18Es}')"
+                 class="cursor-pointer bg-brand-lilacLight border-2 border-brand-lilac rounded-3xl p-4 text-center shadow-md transition active:scale-[0.98] flex items-center justify-between gap-3">
+          <span class="text-brand-lilac font-bold text-xl">シ</span>
+          <p class="flex-1 font-display font-bold text-xl text-brand-navy leading-snug">
+            ${q18Text}
+          </p>
+          <span class="w-11 h-11 rounded-full bg-white text-brand-lilac flex items-center justify-center shrink-0 text-xl shadow-sm">
+            🔊
+          </span>
+        </section>
+      `;
+    }
+
+    // Iniciar cargando la hoja completa en Castellano por defecto
+    window.onload = function() {
+      setLanguage('es');
+    };
+  </script>
+</body>
+</html>
